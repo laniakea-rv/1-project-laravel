@@ -1,19 +1,27 @@
 @extends ("layouts.app")
 @section("content")
 
-    <div class="w-5/6 mx-auto mt-10">
+    <div class="w-3/4 max-w-4xl mx-auto mt-8">
 
         @if(auth()->user()->is_admin)
             <a href="{{ route('lessen.lescreate') }}">
-                <button type="button" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">Les aanmaken</button>
+                <button type="button"
+                    class="bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium transition">
+                    Les aanmaken
+                </button>
             </a>
         @endif
 
-        <form method="GET" action="{{ route('lessen') }}" class="bg-white p-5 mt-6">
-            <label for="onderwerp" class="font-bold">Onderwerp:</label>
+        <form method="GET" action="{{ route('lessen') }}"
+            class="bg-gray-50 border border-[#838181] p-4 mt-5 rounded-2xl">
+
+            <label for="onderwerp" class="font-medium text-gray-800 text-base">
+                Onderwerp:
+            </label>
 
             <select name="onderwerp" id="onderwerp" onchange="this.form.submit()"
-                class="border border-gray-300 rounded px-3 py-2 ml-2">
+                class="bg-white border border-[#838181] rounded-xl px-3 py-2 ml-2 text-base
+                       focus:outline-none focus:ring-2 focus:ring-[#838181]">
                 <option value="">Alle onderwerpen</option>
 
                 @foreach($onderwerp as $subject)
@@ -24,41 +32,82 @@
             </select>
         </form>
 
-        <form method="GET" action="{{ route('lessen') }}" class="bg-white p-5 mt-4">
-            <input type="text" name="search" placeholder="Zoek een les..." value="{{ $search ?? '' }}"
-                class="border border-gray-300 rounded px-3 py-2">
+        <form method="GET" action="{{ route('lessen') }}"
+            class="bg-gray-50 border border-[#838181] p-4 mt-3 rounded-2xl flex gap-2">
 
-            <button type="submit" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">
+            <input type="text" name="search" placeholder="Zoek een les..." value="{{ $search ?? '' }}"
+                class="bg-white border border-[#838181] rounded-xl px-4 py-2 flex-1 text-base
+                       focus:outline-none focus:ring-2 focus:ring-[#838181]">
+
+            <button type="submit"
+                class="bg-[#838181] text-white px-5 py-2 rounded-xl
+                       font-medium transition">
                 Zoeken
             </button>
         </form>
 
-        <h1 class="text-2xl font-bold mt-6">Alle lessen</h1>
+        <h1 class="text-3xl font-semibold text-gray-900 text-center mt-8 mb-5">
+            Alle lessen
+        </h1>
 
-        <ul class="mt-4 space-y-4">
-            @forelse ($lessen as $les)
+        <div class="bg-gray-100 border border-[#838181] rounded-3xl p-5">
 
-                @if($loop->first && $progressie)
-                    <strong>Laatst bekeken</strong>
-                @endif
+            <ul class="space-y-3 max-h-[70vh] overflow-y-auto">
 
-                <li class="les {{ $les->klasse }} bg-gray-100 rounded p-5">
-                    <h2 class="text-xl font-bold">{{ $les->naam }}</h2>
+                @forelse ($lessen as $les)
 
-                    <p class="mt-2">{{ $les->beschrijving }}</p>
+                    @if($loop->first && $progressie)
+                        <strong class="block text-gray-700 text-base px-1 mb-2">
+                            Laatst bekeken
+                        </strong>
+                    @endif
 
-                    <p class="mt-2">Status: {{ $les->statusTekst }}</p>
+                    <li class="les {{ $les->klasse }}
+                        bg-white border border-[#838181] rounded-2xl p-4">
 
-                    <a href="{{ route('lessen.show', $les) }}"
-                        class="inline-block bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded mt-4">
-                        Bekijk les
-                    </a>
-                </li>
+                        <div class="flex items-center gap-4">
 
-            @empty
-                <li class="bg-white p-5">LES BESTAAT NIET RAHHHHHHH</li>
-            @endforelse
-        </ul>
+                            <div class="bg-gray-100 border border-[#838181] rounded-xl shrink-0
+                                w-20 aspect-square">
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+
+                                <h2 class="text-lg text-gray-900 font-semibold">
+                                    {{ $les->naam }}
+                                </h2>
+
+                                <p class="text-base text-gray-500 mt-1">
+                                    {{ $les->beschrijving }}
+                                </p>
+
+                                <p class="text-sm text-gray-400 mt-2">
+                                    Status: {{ $les->statusTekst }}
+                                </p>
+
+                            </div>
+
+                            <a href="{{ route('lessen.show', $les) }}"
+                                class="bg-[#838181] text-white
+                                text-base px-4 py-2 rounded-xl shrink-0 transition">
+                                Bekijk les
+                            </a>
+
+                        </div>
+
+                    </li>
+
+                @empty
+
+                    <li class="bg-white border border-[#838181] p-5 rounded-2xl text-gray-600 text-base">
+                        LES BESTAAT NIET RAHHHHHHH
+                    </li>
+
+                @endforelse
+
+            </ul>
+
+        </div>
 
     </div>
 
