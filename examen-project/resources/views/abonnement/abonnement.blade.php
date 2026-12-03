@@ -1,73 +1,99 @@
 @extends('layouts.app')
 @section('content')
-<div class="flex justify-center">
-    <div class="bg-gray-300 text-black mt-10 w-6/7 rounded shadow pt-3">
-        @if(session('error'))
-            <p class="text-red-600 p-3">
-                {{ session('error') }}
+
+<div class="w-3/4 max-w-4xl mx-auto mt-8">
+
+@if(session('error'))
+    <p class="bg-white border border-[#838181] rounded-xl p-4 mb-4 text-red-600">
+        {{ session('error') }}
+    </p>
+@endif
+
+@if(session('success'))
+    <p class="bg-white border border-[#838181] rounded-xl p-4 mb-4 text-green-600">
+        {{ session('success') }}
+    </p>
+@endif
+
+<div class="bg-gray-200 border border-[#838181] rounded-3xl p-5">
+
+    @foreach ($abonnementen as $item)
+
+        <div class="bg-white border border-[#838181] rounded-2xl p-5 mb-4">
+
+            <p class="text-lg font-semibold text-gray-900">
+                {{ $item->naam }}
             </p>
-        @endif
-        @if(session('success'))
-            <p class="text-green-600 p-3">
-                {{ session('success') }}
+
+            <p class="text-base text-gray-600 mt-2">
+                {{ $item->beschrijving }}
             </p>
-        @endif
-        @foreach ($abonnementen as $item)
 
-            <div class="flex justify-center">
-                <div class="bg-gray-100 mt-3 w-5/6 rounded shadow p-4">
-                    <p>
-                        <strong>{{ $item->naam }}</strong>
-                    </p>
-                    <p>
-                        {{ $item->beschrijving }}
-                    </p>
-                    <p>
-                        €{{ $item->prijs }}
-                    </p>
-                    <form action="{{ route('saveUserAbonnement') }}" method="POST">
-                        @csrf
-                        <input
-                            type="hidden"
-                            name="id"
-                            value="{{ $item->id }}"
-                        >
-                        <button type="submit">
-                            Aanschaffen
-                        </button>
-                    </form>
+            <p class="text-lg font-semibold text-gray-900 mt-2">
+                €{{ $item->prijs }}
+            </p>
 
-                </div>
-            </div>
-        @endforeach
-        @if($huidigAbonnement)
-            <div class="p-4">
-                <p>
-                    Jouw abonnement nu is:
-                    {{ $huidigAbonnement->abonnementtype->naam }}
-                </p>
+            <form action="{{ route('saveUserAbonnement') }}" method="POST" class="mt-4">
+                @csrf
 
-                <form
-                    action="{{ route('opzeggenUserAbonnement') }}"
-                    method="POST"
+                <input
+                    type="hidden"
+                    name="id"
+                    value="{{ $item->id }}"
                 >
-                    @csrf
-                    @method('PUT')
 
-                    <button class="bg-red-800 px-3 text-white rounded" type="submit">
-                        Abonnement opzeggen
-                    </button>
-                </form>
-            </div>
-        @else
+                <button
+                    type="submit"
+                    class="bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium"
+                >
+                    Aanschaffen
+                </button>
+            </form>
 
-            <p class="p-4">
-                Je hebt nog geen actief abonnement, laten we dat veranderen.
+        </div>
+
+    @endforeach
+
+    @if($huidigAbonnement)
+
+        <div class="bg-white border border-[#838181] rounded-2xl p-5">
+
+            <p class="text-base text-gray-800">
+                Jouw abonnement nu is:
+                <span class="font-semibold">
+                    {{ $huidigAbonnement->abonnementtype->naam }}
+                </span>
             </p>
 
-        @endif
+            <form
+                action="{{ route('opzeggenUserAbonnement') }}"
+                method="POST"
+                class="mt-4"
+            >
+                @csrf
+                @method('PUT')
 
-    </div>
+                <button
+                    class="bg-[#838181] px-5 py-2.5 text-white rounded-xl font-medium"
+                    type="submit"
+                >
+                    Abonnement opzeggen
+                </button>
+            </form>
+
+        </div>
+
+    @else
+
+        <p class="bg-white border border-[#838181] rounded-2xl p-5 text-base text-gray-800">
+            Je hebt nog geen actief abonnement, laten we dat veranderen.
+        </p>
+
+    @endif
+
+</div>
+
+
 </div>
 
 @endsection

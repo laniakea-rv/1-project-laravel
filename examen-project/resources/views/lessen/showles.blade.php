@@ -4,41 +4,64 @@
 
     <body class="bg-gray-100">
 
-        <div class="w-5/6 mx-auto mt-10">
+        <div class="w-3/4 max-w-4xl mx-auto mt-8">
 
-            <h1 class="text-2xl font-bold">{{ $les->naam}}</h1>
-            <h2 class="text-lg font-semibold mt-2">{{ $les->onderwerp}}</h2>
-            <p class="mt-2">{{ $les->beschrijving}}</p>
+            <div class="mb-6">
+                <h1 class="text-3xl font-semibold text-gray-900">
+                    {{ $les->naam}}
+                </h1>
 
-            <div class="bg-white p-5 mt-4">
+                <h2 class="text-lg font-medium text-gray-600 mt-2">
+                    {{ $les->onderwerp}}
+                </h2>
+
+                <p class="text-base text-gray-600 mt-3">
+                    {{ $les->beschrijving}}
+                </p>
+            </div>
+
+            <div class="bg-white border border-[#838181] rounded-2xl p-6">
 
                 @forelse($les->videos as $video)
 
-                    <h3 class="text-xl font-bold mb-3">{{ $video->naam }}</h3>
-                    <iframe width="560" height="315" src="{{ $video->bestand }}" class="max-w-full" allowfullscreen>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">
+                        {{ $video->naam }}
+                    </h3>
+
+                    <iframe
+                        width="560"
+                        height="315"
+                        src="{{ $video->bestand }}"
+                        class="max-w-full rounded-xl"
+                        allowfullscreen>
                     </iframe>
 
                 @empty
 
-                    <p>Geen video beschikbaar</p>
+                    <p class="text-base text-gray-500">
+                        Geen video beschikbaar
+                    </p>
 
                 @endforelse
 
             </div>
 
-            <form method="POST" action="{{ route('lessen.lesindex', $les) }}" class="mt-4">
+            <form method="POST" action="{{ route('lessen.lesindex', $les) }}" class="mt-5">
 
                 @csrf
 
-                <button type="submit" class="bg-gray-200 px-3 py-1">
-
+                <button type="submit"
+                    class="bg-[#838181] text-white
+                           px-5 py-2.5 rounded-xl font-medium transition">
                     Les afronden
-
                 </button>
 
             </form>
 
-            <a href="/lessen" class="text-blue-600 hover:underline">Terug!!</a>
+            <a href="/lessen"
+                class="inline-block mt-4 text-[#838181] font-medium">
+                Terug!!
+            </a>
 
         </div>
 
