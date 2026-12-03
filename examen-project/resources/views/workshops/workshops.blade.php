@@ -11,12 +11,14 @@
                 </p>
             @endif
 
-            @if(auth()->user() && auth()->user()->is_admin)
-                <a href="{{ route('workshop.create') }}"
-                    class="inline-block bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium">
-                    Maak workshop aan
-                </a>
-            @endif
+            @auth
+                @if(auth()->user()->is_admin)
+                    <a href="{{ route('workshop.create') }}"
+                        class="inline-block bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium">
+                        Maak workshop aan
+                    </a>
+                @endif
+            @endauth
 
             <div class="bg-gray-200 border border-[#838181] rounded-3xl p-5 mt-6">
 
@@ -27,11 +29,9 @@
                         <div class="bg-white border border-[#838181] rounded-2xl p-4 flex items-center gap-5">
 
                             @if($workshop->afbeelding)
-                                <img
-                                    src="{{ asset('storage/' . $workshop->afbeelding) }}"
+                                <img src="{{ asset('storage/' . $workshop->afbeelding) }}"
                                     onerror="this.onerror=null; this.src='{{ asset('storage/default.png') }}';"
-                                    class="w-24 h-24 object-cover rounded-xl border border-[#838181]"
-                                    alt="Workshop afbeelding">
+                                    class="w-24 h-24 object-cover rounded-xl border border-[#838181]" alt="Workshop afbeelding">
                             @endif
 
                             <div>
@@ -54,8 +54,7 @@
                                 @endif
                             </div>
 
-                            <a
-                                class="ml-auto bg-[#838181] text-white px-4 py-2 rounded-xl font-medium"
+                            <a class="ml-auto bg-[#838181] text-white px-4 py-2 rounded-xl font-medium"
                                 href="{{ route('workshop.show', $workshop->id) }}">
                                 Bekijk workshop
                             </a>

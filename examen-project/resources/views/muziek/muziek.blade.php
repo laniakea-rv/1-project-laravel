@@ -1,6 +1,15 @@
 @extends ("layouts.app")
 @section("content")
 
+  @auth
+    @if(auth()->user()->is_admin)
+      <div>
+        <a class="bg-gray-50 text-black my-2 px-3 py-1" href="{{ route('muziek.create') }}">
+          Maak nieuw product
+        </a>
+      </div>
+    @endif
+  @endauth
   <div class="grid grid-cols-6 gap-4">
     @foreach ($muziek as $item)
       <div class="bg-gray-50 shadow-lg flex flex-col items-center rounded p-2" data-id="{{ $item->id }}">
@@ -32,11 +41,15 @@
             Kopen
           </a>
         </div>
-        <div>
-          <a href="{{ route('muziek.edit', $item) }}">
-            edit
-          </a>
-        </div>
+        @auth
+          @if(auth()->user()->is_admin)
+            <div>
+              <a href="{{ route('muziek.edit', $item) }}">
+                Edit
+              </a>
+            </div>
+          @endif
+        @endauth
       </div>
     @endforeach
   </div>
