@@ -1,6 +1,5 @@
 @extends ("layouts.app")
 @section("content")
-<body>
     <div class="flex justify-center">
     <form class='bg-gray-100 mt-10 w-5/6 rounded shadow flex flex-col' 
     action="{{ route('abonnement.store') }}" method="POST" enctype="multipart/form-data">
@@ -17,5 +16,4 @@
         <button type="submit" class="btn btn-primary">abonnement toevoegen</button>
     </form>
 </div>
-</body>
 @endsection
