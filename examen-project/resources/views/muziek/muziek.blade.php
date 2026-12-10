@@ -16,8 +16,8 @@
         data-id="{{ $item->id }}">
         @if($item->afbeelding)
           <div>
-            <img src="{{ asset('storage/' . ($item->afbeelding ?? 'default.png')) }}"
-              onerror="this.onerror=null; this.src='{{ asset('storage/default.png') }}';" class="w-32 h-32 object-cover">
+            <img src="{{ asset('storage/' . ($item->afbeelding)) }}"
+              onerror="this.onerror=null; this.src='{{ asset('images/default.png') }}';" class="w-32 h-32 object-cover">
           </div>
         @endif
         <div class="flex flex-row items-center">
