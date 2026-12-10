@@ -34,6 +34,9 @@ class UserController extends Controller
     public function updateUser(Request $request, $id)
     {
         $user = User::findOrFail($id);
+        if (!auth()->user()->is_admin && auth()->id() !== $user->id) {
+            abort(403);
+        }
 
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -41,7 +44,6 @@ class UserController extends Controller
         ]);
 
         $user->update($validatedData);
-
         return redirect()->route('user')->with('success', 'Profiel succesvol bijgewerkt.');
     }
 }
