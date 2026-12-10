@@ -22,7 +22,7 @@ class MuziekSeeder extends Seeder
         ]);
         Muziek::create([
             'naam'=>'One',
-            'beschrijving'=>'Een bekend lied van de metalband Metallica',
+            'beschrijving'=>'Een bekend lied van Metallica',
             'bestand'=>'default.mp3',
             'prijs'=>30.00,
             'afbeelding'=>'storage/default.png',
@@ -36,14 +36,14 @@ class MuziekSeeder extends Seeder
         ]);
         Muziek::create([
             'naam'=>'Hey Jude',
-            'beschrijving'=>'Een van de bekendste nummers van The Beatles',
+            'beschrijving'=>'Een bekend lied van The Beatles',
             'bestand'=>'default.mp3',
             'prijs'=>30.00,
             'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
             'naam'=>'Walk like an egyptian',
-            'beschrijving'=>'Een bekend nummer van de band The Bangles',
+            'beschrijving'=>'Een bekend nummer van The Bangles',
             'bestand'=>'default.mp3',
             'prijs'=>30.00,
             'afbeelding'=>'storage/default.png',

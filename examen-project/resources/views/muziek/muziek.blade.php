@@ -3,8 +3,8 @@
 
   @auth
     @if(auth()->user()->is_admin)
-      <div>
-        <a class="bg-gray-300 text-black my-5 px-3 py-1 rounded " href="{{ route('muziek.create') }}">
+      <div class=" mt-2">
+        <a class="inline-block bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium" href="{{ route('muziek.create') }}">
           Maak nieuw product
         </a>
       </div>
