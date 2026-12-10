@@ -32,8 +32,8 @@ class VideoSeeder extends Seeder
         
         Video::create([
             'les_id' => 3,
-            'naam' => 'sams youtube',
-            'bestand' =>"https://www.youtube.com/embed/BXSREHYstkQ",
+            'naam' => 'Didgeridoo les',
+            'bestand' =>"https://www.youtube.com/embed/fAS1YuILXew",
         ]);
         Video::create([
             'les_id' => 4,
