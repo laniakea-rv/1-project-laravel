@@ -29,8 +29,8 @@
                         <div class="bg-white border border-[#838181] rounded-2xl p-4 flex items-center gap-5">
 
                             @if($workshop->afbeelding)
-                                <img src="{{ asset('storage/' . ($workshop->afbeelding ?? 'default.png')) }}"
-                                    onerror="this.onerror=null; this.src='{{ asset('storage/default.png') }}';"
+                                <img src="{{ asset('storage/' . ($workshop->afbeelding)) }}"
+                                    onerror="this.onerror=null; this.src='{{ asset('images/default.png') }}';"
                                     class="w-32 h-32 object-cover">
                             @endif
 
