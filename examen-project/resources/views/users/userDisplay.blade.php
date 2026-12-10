@@ -1,19 +1,10 @@
 @extends ("layouts.app")
 @section("content")
 
-<body>
+<body >
     <div class="flex justify-center flex-direction-column">
-        <div class="w-4/7">
-            @auth
-                @if(auth()->user()->is_admin)
-                    <div class="flex justify-end mb-4">
-                        <a href="{{ route('userOverview') }}"
-                            class="bg-blue-500 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
-                            Bekijk alle users
-                        </a>
-                    </div>
-                @endif
-            @endauth
+        <div class="w-4/7 mt-7">
+            
 
             <table class='bg-gray-300 text-black px-6 py-3 rounded shadow w-full'>
                 <tr class="border-collapse border border-gray-500">
@@ -24,7 +15,7 @@
                     <th>Einde</th>
                 </tr>
 
-                <tr>
+                <tr class="bg-white border border-[#838181]">
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
 
@@ -43,12 +34,23 @@
                     @endif
             </table>
 
-            <div class="mt-4">
+            <div class="mt-4 flex justify-between"> 
                 <a href="{{ route('user.edit') }}"
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+                    class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded">
                     Pas details aan
                 </a>
+                @auth
+                @if(auth()->user()->is_admin)
+    
+                        <a href="{{ route('userOverview') }}"
+                            class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded">
+                            Bekijk alle users
+                        </a>
+                    
+                @endif
+            @endauth
             </div>
+            
         </div>
     </div>
 </body>

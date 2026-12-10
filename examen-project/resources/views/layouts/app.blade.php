@@ -45,6 +45,11 @@
                 Welkom, {{ Auth::user()->name }}
             </a>
 
+            <a href="{{ route('lessen') }}"
+                class="bg-white text-gray-900 px-6 py-3 rounded-xl">
+                Lessen
+            </a>
+
             <a href="{{ route('workshops') }}"
                 class="bg-white text-gray-900 px-6 py-3 rounded-xl">
                 Workshops
@@ -55,10 +60,6 @@
                 Abonnementen
             </a>
 
-            <a href="{{ route('lessen') }}"
-                class="bg-white text-gray-900 px-6 py-3 rounded-xl">
-                Lessen
-            </a>
 
         </div>
     </nav>
