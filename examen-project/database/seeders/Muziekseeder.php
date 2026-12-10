@@ -14,109 +14,47 @@ class MuziekSeeder extends Seeder
     public function run(): void
     {
         Muziek::create([
-            'naam'=>'ik keek in de frituur en zak sam',
-            'beschrijving'=>'een zeer melodieus en experimenteel nummer, erg mooi',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'Dancing queen',
+            'beschrijving'=>'Een bekend lied van de band ABBA.',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
-            'naam'=>'sofie drumt nooit',
-            'beschrijving'=>'larp',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'One',
+            'beschrijving'=>'Een bekend lied van de metalband Metallica',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
-            'naam'=>'een mooi derde liedje',
-            'beschrijving'=>'peak nummer',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'Francis forever',
+            'beschrijving'=>'Een emotioneel nummer van Mitski',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
-            'naam'=>'ik keek in de frituur en zak sam',
-            'beschrijving'=>'een zeer melodieus en experimenteel nummer, erg mooi',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'Hey Jude',
+            'beschrijving'=>'Een van de bekendste nummers van The Beatles',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
-            'naam'=>'sofie drumt nooit',
-            'beschrijving'=>'larp',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'Walk like an egyptian',
+            'beschrijving'=>'Een bekend nummer van de band The Bangles',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
         Muziek::create([
-            'naam'=>'een mooi derde liedje',
-            'beschrijving'=>'peak nummer',
-            'bestand'=>'barkfart.mp3',
+            'naam'=>'Cosmic Girl',
+            'beschrijving'=>'Een relaxed nummer van Jamiroquai',
+            'bestand'=>'default.mp3',
             'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
+            'afbeelding'=>'storage/default.png',
         ]);
-        Muziek::create([
-            'naam'=>'ik keek in de frituur en zak sam',
-            'beschrijving'=>'een zeer melodieus en experimenteel nummer, erg mooi',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'sofie drumt nooit',
-            'beschrijving'=>'larp',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'een mooi derde liedje',
-            'beschrijving'=>'peak nummer',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'ik keek in de frituur en zak sam',
-            'beschrijving'=>'een zeer melodieus en experimenteel nummer, erg mooi',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'sofie drumt nooit',
-            'beschrijving'=>'larp',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'een mooi derde liedje',
-            'beschrijving'=>'peak nummer',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'ik keek in de frituur en zak sam',
-            'beschrijving'=>'een zeer melodieus en experimenteel nummer, erg mooi',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'sofie drumt nooit',
-            'beschrijving'=>'larp',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
-        Muziek::create([
-            'naam'=>'een mooi derde liedje',
-            'beschrijving'=>'peak nummer',
-            'bestand'=>'barkfart.mp3',
-            'prijs'=>30.00,
-            'afbeelding'=>'foto/foto/locatie',
-        ]);
+       
     }
 }
