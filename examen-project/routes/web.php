@@ -27,8 +27,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/abonnement/create', [AbonnementController::class, 'showAbonnementForm'])->name('abonnement.create');
     Route::post('/abonnement/create', [AbonnementController::class, 'storeAbonnement'])->name('abonnement.store');
     Route::get('/users', [UserController::class, 'showusers'])->name('userOverview');
-    Route::get('/user/edit', [UserController::class, 'editUser'])->name('user.edit');
-    Route::put('/user/{user}', [UserController::class, 'updateUser'])->name('user.update');
     Route::get('/workshops/create', [WorkshopController::class, 'create'])->name('workshop.create');
     Route::post('/workshops/create', [WorkshopController::class, 'store'])->name('workshop.store');
     Route::get('/workshops/{workshop}/edit', [WorkshopController::class, 'edit'])->name('workshop.edit');
@@ -50,4 +48,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/stream', [StreamController::class, 'showStream'])->name('liveStream');
     Route::get('/user', [UserController::class, 'showUser'])->name('user');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/user/edit', [UserController::class, 'editUser'])->name('user.edit');
+    Route::put('/user/{user}', [UserController::class, 'updateUser'])->name('user.update');
 });
