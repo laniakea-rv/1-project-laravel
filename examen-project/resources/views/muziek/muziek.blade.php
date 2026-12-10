@@ -12,10 +12,11 @@
   @endauth
   <div class="grid grid-cols-4 gap-6">
     @foreach ($muziek as $item)
-      <div class="bg-white border border-[#838181] rounded-xl flex flex-col items-center p-2 mt-5 mx-2 " data-id="{{ $item->id }}">
+      <div class="bg-white border border-[#838181] rounded-xl flex flex-col items-center p-2 mt-5 mx-2 "
+        data-id="{{ $item->id }}">
         @if($item->afbeelding)
           <div>
-            <img src="{{ asset('storage/' . $item->afbeelding) }}"
+            <img src="{{ asset('storage/' . ($item->afbeelding ?? 'default.png')) }}"
               onerror="this.onerror=null; this.src='{{ asset('storage/default.png') }}';" class="w-32 h-32 object-cover">
           </div>
         @endif
@@ -23,11 +24,11 @@
           <span class="my-2 mr-2">
             €{{ $item->prijs }}
           </span>
-          
+
           <h1 class="text-xl my-2">
             {{ $item->naam }}
           </h1>
-          
+
         </div>
 
         <p class="text-sm text-center">
