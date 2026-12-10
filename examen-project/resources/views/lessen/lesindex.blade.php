@@ -20,8 +20,7 @@
             </label>
 
             <select name="onderwerp" id="onderwerp" onchange="this.form.submit()"
-                class="bg-white border border-[#838181] rounded-xl px-3 py-2 ml-2 text-base
-                       focus:outline-none focus:ring-2 focus:ring-[#838181]">
+                class="bg-white border border-[#838181] rounded-xl px-3 py-2 ml-2 text-base focus:outline-none focus:ring-2 focus:ring-[#838181]">
                 <option value="">Alle onderwerpen</option>
 
                 @foreach($onderwerp as $subject)
@@ -36,12 +35,10 @@
             class="bg-gray-50 border border-[#838181] p-4 mt-3 rounded-2xl flex gap-2">
 
             <input type="text" name="search" placeholder="Zoek een les..." value="{{ $search ?? '' }}"
-                class="bg-white border border-[#838181] rounded-xl px-4 py-2 flex-1 text-base
-                       focus:outline-none focus:ring-2 focus:ring-[#838181]">
+                class="bg-white border border-[#838181] rounded-xl px-4 py-2 flex-1 text-base focus:outline-none focus:ring-2 focus:ring-[#838181]">
 
             <button type="submit"
-                class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl
-                       font-medium transition">
+                class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl font-medium transition">
                 Zoeken
             </button>
         </form>
