@@ -57,7 +57,7 @@
                             @if(auth()->user()->workshops->contains($workshop->id))
 
                                 <button type="button" disabled
-                                    class="bg-gray-200 text-gray-600 px-4 py-2 rounded-xl">
+                                    class="bg-green-600 hover:bg-green-700 text-gray-600 px-4 py-2 rounded-xl">
                                     Al ingeschreven
                                 </button>
 
@@ -65,11 +65,9 @@
 
                                 <form action="{{ route('workshop.inschrijven') }}" method="post">
                                     @csrf
-
                                     <input type="hidden" name="id" value="{{ $workshop->id }}">
-
                                     <button type="submit"
-                                        class="bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium">
+                                        class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium">
                                         Inschrijven
                                     </button>
                                 </form>

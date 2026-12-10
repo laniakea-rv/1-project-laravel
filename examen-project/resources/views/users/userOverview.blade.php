@@ -18,7 +18,7 @@
         $huidigAbonnement = $user->abonnementen->where('actief', 1)->first();
       @endphp
 
-      <tr > 
+      <tr class="bg-white border border-[#838181]"> 
         <td>{{ $user->id }}</td>
         <td>{{ $user->name }}</td>
         <td>{{ $user->email }}</td>

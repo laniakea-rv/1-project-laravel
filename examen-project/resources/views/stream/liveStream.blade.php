@@ -39,7 +39,7 @@
       </div>
     </div>
     <button id="inschrijfknop" type="button"
-      class="mt-4 px-5 py-2.5 bg-gray-800 text-white font-medium rounded-md border border-gray-900 hover:bg-gray-700 active:bg-gray-900 transition-colors duration-150 disabled:bg-gray-400 disabled:border-gray-400 disabled:cursor-default">
+      class="mt-4 px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white font-medium rounded-md border border-gray-900  active:bg-gray-900 transition-colors duration-150 disabled:bg-gray-400 disabled:border-gray-400 disabled:cursor-default">
       <span>inschrijven</span>
     </button>
   </div>

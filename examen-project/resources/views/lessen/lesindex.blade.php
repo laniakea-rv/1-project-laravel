@@ -40,7 +40,7 @@
                        focus:outline-none focus:ring-2 focus:ring-[#838181]">
 
             <button type="submit"
-                class="bg-[#838181] text-white px-5 py-2 rounded-xl
+                class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl
                        font-medium transition">
                 Zoeken
             </button>
@@ -88,7 +88,7 @@
                             </div>
 
                             <a href="{{ route('lessen.show', $les) }}"
-                                class="bg-[#838181] text-white
+                                class="bg-green-600 hover:bg-green-700 text-white
                                 text-base px-4 py-2 rounded-xl shrink-0 transition">
                                 Bekijk les
                             </a>

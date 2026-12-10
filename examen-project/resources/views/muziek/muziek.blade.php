@@ -4,30 +4,36 @@
   @auth
     @if(auth()->user()->is_admin)
       <div>
-        <a class="bg-gray-50 text-black my-2 px-3 py-1" href="{{ route('muziek.create') }}">
+        <a class="bg-gray-300 text-black my-5 px-3 py-1 rounded " href="{{ route('muziek.create') }}">
           Maak nieuw product
         </a>
       </div>
     @endif
   @endauth
-  <div class="grid grid-cols-6 gap-4">
+  <div class="grid grid-cols-4 gap-6">
     @foreach ($muziek as $item)
-      <div class="bg-gray-50 shadow-lg flex flex-col items-center rounded p-2" data-id="{{ $item->id }}">
+      <div class="bg-white border border-[#838181] rounded-xl flex flex-col items-center p-2 mt-5 mx-2 " data-id="{{ $item->id }}">
         @if($item->afbeelding)
           <div>
             <img src="{{ asset('storage/' . $item->afbeelding) }}"
               onerror="this.onerror=null; this.src='{{ asset('storage/default.png') }}';" class="w-32 h-32 object-cover">
           </div>
         @endif
-        <h1 class="text-xl my-2">
-          {{ $item->naam }}
-        </h1>
+        <div class="flex flex-row items-center">
+          <span class="my-2 mr-2">
+            €{{ $item->prijs }}
+          </span>
+          
+          <h1 class="text-xl my-2">
+            {{ $item->naam }}
+          </h1>
+          
+        </div>
+
         <p class="text-sm text-center">
           {{ $item->beschrijving }}
         </p>
-        <span class="my-2">
-          €{{ $item->prijs }}
-        </span>
+
         @if($item->bestand)
           <div>
             <audio controls class="w-40" controls controlsList="nodownload noplaybackrate">
@@ -36,20 +42,22 @@
             </audio>
           </div>
         @endif
-        <div class="bg-green-600 text-white my-2 px-3 py-1">
-          <a href="{{ asset('storage/' . $item->bestand) }}" download>
-            Kopen
-          </a>
+        <div class="flex flex-row items-center">
+          <div class="bg-green-600 text-white my-2 px-3 py-1 mr-2">
+            <a href="{{ asset('storage/' . $item->bestand) }}" download>
+              Kopen
+            </a>
+          </div>
+          @auth
+            @if(auth()->user()->is_admin)
+              <div>
+                <a href="{{ route('muziek.edit', $item) }}">
+                  Edit
+                </a>
+              </div>
+            @endif
+          @endauth
         </div>
-        @auth
-          @if(auth()->user()->is_admin)
-            <div>
-              <a href="{{ route('muziek.edit', $item) }}">
-                Edit
-              </a>
-            </div>
-          @endif
-        @endauth
       </div>
     @endforeach
   </div>

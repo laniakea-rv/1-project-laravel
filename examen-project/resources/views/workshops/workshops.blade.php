@@ -54,7 +54,7 @@
                                 @endif
                             </div>
 
-                            <a class="ml-auto bg-[#838181] text-white px-4 py-2 rounded-xl font-medium"
+                            <a class="ml-auto bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl font-medium"
                                 href="{{ route('workshop.show', $workshop->id) }}">
                                 Bekijk workshop
                             </a>
