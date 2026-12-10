@@ -51,7 +51,7 @@
                 @csrf
 
                 <button type="submit"
-                    class="bg-green-600 hover:bg-green-700 text-white
+                    class="php artisan migrate:fresh --seed text-white
                            px-5 py-2.5 rounded-xl font-medium transition">
                     Les afronden
                 </button>

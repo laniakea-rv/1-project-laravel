@@ -100,7 +100,7 @@
                 @empty
 
                     <li class="bg-white border border-[#838181] p-5 rounded-2xl text-gray-600 text-base">
-                        LES BESTAAT NIET RAHHHHHHH
+                        Er zijn nog geen lessen. Schaf een abonnement aan om jou lessen te bekijken.
                     </li>
 
                 @endforelse

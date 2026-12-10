@@ -43,7 +43,7 @@
           </div>
         @endif
         <div class="flex flex-row items-center">
-          <div class="bg-green-600 text-white my-2 px-3 py-1 mr-2">
+          <div class="bg-green-600 text-white my-2 px-3 py-1 mr-2 rounded-xl">
             <a href="{{ asset('storage/' . $item->bestand) }}" download>
               Kopen
             </a>

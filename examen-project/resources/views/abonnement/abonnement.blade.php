@@ -47,7 +47,7 @@
 
                         <input type="hidden" name="id" value="{{ $item->id }}">
 
-                        <button type="submit" class="bg-[#838181] text-white px-5 py-2.5 rounded-xl font-medium">
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium">
                             Aanschaffen
                         </button>
                     </form>
@@ -70,7 +70,7 @@
                         @csrf
                         @method('PUT')
 
-                        <button class="bg-[#838181] px-5 py-2.5 text-white rounded-xl font-medium" type="submit">
+                        <button class="bg-green-600 hover:bg-green-700 px-5 py-2.5 text-white rounded-xl font-medium" type="submit">
                             Abonnement opzeggen
                         </button>
                     </form>
