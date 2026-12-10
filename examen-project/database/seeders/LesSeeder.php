@@ -18,14 +18,14 @@ class LesSeeder extends Seeder
 
         Les::create([
             'naam' => 'Les 1',
-            'beschrijving' => 'Hier leer je sams buik als percussie',
+            'beschrijving' => 'Hier leer je drums spelen',
             'onderwerp' => 'percussie',
             'abonnement_type_id' => 2,
         ]);
 
         Les::create([
             'naam' => 'Les 1',
-            'beschrijving' => 'Sophies rijles want auto crashen maakt ook geluid',
+            'beschrijving' => 'Hier leer je didgeridoo spelen',
             'onderwerp' => 'autos',
             'abonnement_type_id' => 3,
         ]); 
