@@ -14,21 +14,21 @@ class AbonnementTypeSeeder extends Seeder
     public function run(): void
     {
         Abonnementtype::create([
-            'naam' => 'abonnement 1',
-            'beschrijving' => 'wow een cool abonnement voor arme mensen',
-            'prijs' => 1.00,
+            'naam' => 'Basis abonnement',
+            'beschrijving' => 'Bevat de basis lessen en workshops',
+            'prijs' => 2.49,
 
         ]);
         Abonnementtype::create([
-            'naam' => 'abonnement 2',
-            'beschrijving' => 'wow een cool abonnement',
-            'prijs' => 2.00,
+            'naam' => 'Gevorderd abonnement',
+            'beschrijving' => 'Voor de mensen die al wat ervaring hebben met muziek en workshops en die echt willen leren',
+            'prijs' => 4.99,
 
         ]);
         Abonnementtype::create([
-            'naam' => 'abonnement 3',
-            'beschrijving' => 'wow een cool en luxe abonnement',
-            'prijs' => 30000.00,
+            'naam' => 'Luxe abonnement',
+            'beschrijving' => 'Voor de mensen die toegang willen tot al mijn lesstoffen en workshops, inclusief exclusieve content en persoonlijke begeleiding',
+            'prijs' => 9.49,
 
         ]);
     }
